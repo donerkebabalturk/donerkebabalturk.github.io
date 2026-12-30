@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multitienda Bazar</title>
+<meta name="claude:search" content="Web de una tienda de alimentación con productos latinoamericanos y españoles. Tiene un carrusel de destacados y un catálogo por pasillos con buscador y filtro por país, y apartado de contacto con dirección, teléfono y horario. Fondo negro con dorado y rojo, letra clásica y fotos de alimentos. Supermercado latino, tienda gourmet, lista de productos.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Crimson+Pro:wght@400;600&display=swap">
+<style>
+:root{--bg:#090807;--pa:#15120e;--or:#d8b45c;--ro:#a81c30;--ti:#f6efe0;--g:max(5vw,16px,calc(50vw - 620px))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:128px;background:var(--bg)}
+body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ti);font:18px/1.5 "Crimson Pro",Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0;max-width:60ch}button,input{font:inherit}:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.go{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 24px;border:0;background:var(--ro);color:#fff;font-weight:600;text-decoration:none;cursor:pointer}.go:hover{background:#c62740}
+.go::after{content:"";width:16px;height:9px;background:currentColor;clip-path:polygon(0 40%,70% 40%,55% 0,68% 0,100% 50%,68% 100%,55% 100%,70% 60%,0 60%)}
+svg{display:block;width:100%;height:auto}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="au" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7e3a1"/><stop offset=".5" stop-color="#c99a3a"/><stop offset="1" stop-color="#f0d488"/></linearGradient>
+<radialGradient id="lz" cx=".4" cy=".3" r=".9"><stop stop-color="#5a3a1c"/><stop offset=".55" stop-color="#2a1a0e"/><stop offset="1" stop-color="#0f0a06"/></radialGradient>
+<linearGradient id="me" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7a4a22"/><stop offset="1" stop-color="#3b210e"/></linearGradient>
+<symbol id="em" viewBox="0 0 240 160"><ellipse cx="120" cy="80" rx="116" ry="76" fill="#0c0a08" stroke="url(#au)" stroke-width="5"/><ellipse cx="120" cy="80" rx="106" ry="66" fill="none" stroke="url(#au)" stroke-width="1.5"/>
+<g fill="none" stroke="url(#au)" stroke-width="2.5"><circle cx="120" cy="66" r="38"/><ellipse cx="120" cy="66" rx="17" ry="38"/><path d="M82 66h76M88 46q32 12 64 0M88 86q32-12 64 0"/></g>
+<path d="M70 98h100l-9 30H79z" fill="#0c0a08" stroke="url(#au)" stroke-width="3"/><path d="M74 108h92M76 118h88" stroke="url(#au)" stroke-width="2"/>
+<path d="M86 98q2-22 20-28-6 16-6 28zM104 98q4-16 18-20-5 11-5 20zM132 98V76h5v-9h8v9h5v22z" fill="url(#au)"/></symbol></defs></svg>
+<style>
+.sup{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:10px var(--g);border-bottom:1px solid #3b301b}.sup span{color:var(--or);font-size:16px}.sup svg{width:84px}.sup a:last-child{justify-self:end;color:var(--ti);text-decoration:none;font-weight:600;padding:12px 0}
+.ini{display:grid;justify-items:center;text-align:center;gap:20px;padding:clamp(36px,6vw,80px) var(--g) clamp(40px,6vw,84px);background:radial-gradient(ellipse at 50% 28%,#33230f 0,#130e08 42%,var(--bg) 72%)}
+.ini>svg{width:min(330px,68vw)}h1{font-size:clamp(46px,8vw,92px);color:var(--or)}.ini b{font-size:21px;font-weight:600}.ini p{font-size:20px}
+@media(max-width:600px){.sup{grid-template-columns:auto 1fr}.sup span{display:none}}
+</style>
+<header><div class="sup"><span>Sabores de Latinoamérica y España</span><a href="#catalogo" aria-label="Ir al catálogo"><svg viewBox="0 0 240 160" aria-hidden="true"><use href="#em"/></svg></a><a href="#contacto">Contacto</a></div>
+<div class="ini"><svg viewBox="0 0 240 160" role="img" aria-label="Emblema de la tienda: un globo terráqueo sobre una cesta"><use href="#em"/></svg><h1>Multitienda Bazar</h1><b>Alimentos del Mundo JB</b><p>Harina para arepas, yerba mate, ají, Inca Kola y plátano, junto a la compra de todos los días.</p><a class="go" href="#catalogo">Ver productos</a></div></header>
+<style>
+.des{position:relative}.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.car article{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:1.5fr 1fr;align-items:center;padding-right:var(--g);background:var(--bg)}
+.car article>img{aspect-ratio:800/520;max-height:560px}
+.car div{background:var(--pa);border:1px solid #3b301b;padding:clamp(24px,3.4vw,48px);margin-left:-20px;position:relative;display:grid;justify-items:center;text-align:center;gap:16px}
+.car i,.dos i{font-style:normal;font-weight:600;font-size:15px}.car i{background:linear-gradient(100deg,#c99a3a,#f7e3a1,#c99a3a);color:#1a1206;padding:4px 16px}
+.car img{display:block;width:100%;object-fit:cover}
+.car h2{font-size:clamp(32px,4vw,50px)}
+.fl{position:absolute;left:var(--g);bottom:16px;display:flex;gap:8px}.fl button{width:48px;height:48px;border:1px solid var(--or);background:#090807d9;color:var(--or);font-size:24px;line-height:1;cursor:pointer}
+@media(max-width:720px){.car article{grid-template-columns:minmax(0,1fr);padding:0;align-content:start}.car article>img{height:270px;aspect-ratio:auto}.car div{margin:-28px 16px 0;padding-bottom:26px}.fl{position:static;justify-content:center;padding-top:16px}}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding:clamp(40px,6vw,80px) var(--g)}
+.dos button{position:relative;padding:0;border:1px solid #3b301b;background:var(--pa);color:var(--ti);text-align:left;cursor:pointer;display:grid}.dos button:hover{border-color:var(--or)}
+.dos img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.dos span{padding:18px 22px 22px;display:grid;gap:4px}.dos i{color:var(--or)}.dos strong{font:600 clamp(26px,3vw,36px)/1.1 "Cormorant Garamond",Georgia,serif}.dos u{font-weight:600;text-underline-offset:5px;margin-top:6px}
+@media(max-width:560px){.dos{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="des" aria-label="Destacados"><div class="car" id="car" tabindex="0">
+<article><img src="fotos/arepa.jpg" alt="Arepa recién hecha en un plato">
+<div><i>Destacado</i><h2>Las arepas empiezan aquí</h2><p>Harina P.A.N., Masarepa Goya y mezclas para buñuelo, pandebono y choclo.</p><a class="go" href="#harinas">Ver harinas</a></div></article>
+<article><img src="fotos/mate.jpg" alt="Mate de calabaza con yerba y bombilla">
+<div><i>Destacado</i><h2>La hora del mate</h2><p>Yerba Pajarito, Selecta, Campesino y Playadito, para mate o tereré.</p><button class="go" data-q="yerba mate">Ver yerbas</button></div></article>
+<article><img src="fotos/chuches-alfajor.jpg" alt="Bandejas de alfajores de chocolate y de cereal">
+<div><i>Destacado</i><h2>Dulces que saben a casa</h2><p>Alfajores de dulce de leche, Bon o Bon, Pirulin, Cocosette y Bon Bon Bum.</p><a class="go" href="#chuches">Ver dulces</a></div></article>
+</div><div class="fl"><button id="pv" aria-label="Destacado anterior">‹</button><button id="nx" aria-label="Destacado siguiente">›</button></div></section>
+<section class="dos" aria-label="Pasillos destacados">
+<button data-i="fresco"><img src="fotos/fresco.jpg" alt="Racimos de plátano maduro y verde"><span><i>Fresco</i><strong>Plátano, aguacate, papaya y lima</strong><u>Ver pasillo</u></span></button>
+<button data-i="bebidas"><img src="fotos/bebidas.jpg" alt="Vaso de refresco con hielo y limón"><span><i>Bien frío</i><strong>Inca Kola, Postobón y Guaraná</strong><u>Ver pasillo</u></span></button></section>
+<style>
+#bar{position:sticky;top:0;z-index:5;background:#0d0b08;border-block:1px solid #54431f;padding:12px var(--g);display:grid;gap:8px}
+#q{width:100%;min-height:48px;padding:8px 16px;border:1px solid var(--or);background:#1b1711;color:var(--ti)}#q::placeholder{color:#b9ac90}
+nav{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none}nav a{flex:none;color:var(--or);text-decoration:none;font-weight:600;padding:9px 0}nav a:hover{color:#fff}
+#top{padding:clamp(32px,5vw,60px) var(--g) 0;display:grid;gap:16px}#top h2{font-size:clamp(32px,4.4vw,50px)}
+#ch{display:flex;flex-wrap:wrap;gap:8px}#ch button{min-height:44px;padding:6px 18px;border:1px solid var(--or);background:none;color:var(--or);font-weight:600;cursor:pointer}#ch button[aria-pressed=true]{background:var(--ro);border-color:var(--ro);color:#fff}
+.n{color:#c9bc9f;font-size:17px}
+main section{padding:clamp(30px,4.4vw,56px) var(--g)}main h2{font-size:clamp(32px,4.4vw,50px);color:var(--or);margin-bottom:14px}main section:nth-child(even){background:var(--pa)}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));column-gap:36px}
+li{padding:11px 0;border-bottom:1px solid #3b301b;min-height:56px;display:flex;align-items:center}li b{font-weight:400;font-size:19px;display:block;line-height:1.25}li small{font-size:15px;color:var(--or)}
+.ft{position:relative;margin-bottom:16px;border:1px solid #54431f}.ft img{display:block;width:100%;height:clamp(180px,26vw,320px);object-fit:cover}.ft::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#090807f2,#09080799 34%,#09080700 72%)}.ft h2{position:absolute;z-index:1;left:22px;right:22px;bottom:18px;margin:0;color:#f3d78a}
+</style>
+<div id="bar"><input id="q" type="search" aria-label="Buscar un producto" placeholder="Busca: arepa, mate, Postobón…" autocomplete="off"><nav id="nv" aria-label="Pasillos"></nav></div>
+<div id="top"><span id="catalogo"></span><h2>Elige el sabor de tu país</h2><div id="ch" role="group" aria-label="País"></div><p class="n" id="n" aria-live="polite"></p></div>
+<main id="m"></main>
+<style>
+.fin{text-align:center;padding:clamp(44px,6vw,84px) var(--g);display:grid;justify-items:center;gap:26px;background:radial-gradient(ellipse at 50% 50%,#3a0d15,#14070a 70%)}.fin h2{font-size:clamp(32px,4.6vw,54px)}
+.fin>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;width:100%;max-width:760px}.fin a{border:2px solid var(--or);outline:1px solid #7a6128;outline-offset:-8px;padding:26px 20px;color:var(--or);font-size:21px;font-weight:600;text-decoration:none}.fin a:hover{background:#d8b45c1f}
+footer{padding:34px var(--g);display:grid;gap:8px;font-size:16px;color:#c9bc9f}footer svg{width:110px}
+</style>
+<style>
+#contacto{padding:clamp(44px,6vw,80px) var(--g);background:var(--pa);border-top:1px solid #54431f}#contacto h2{font-size:clamp(34px,4.6vw,54px);color:var(--or);margin-bottom:26px}
+.co{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:32px}.co>div{display:grid;gap:12px;align-content:start}.co h3{font-size:26px;color:var(--or)}.co p,.co a.t{font-size:22px;line-height:1.35;color:var(--ti)}
+.co dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 18px}.co dt{font-weight:600}.co dd{margin:0}.co .go{justify-self:start}
+</style>
+<section id="contacto"><h2>Ven a la tienda</h2><div class="co">
+<div><h3>Dirección</h3><p>C. Larga Alta, 77<br>10190 Casar de Cáceres, Cáceres</p><a class="go" href="https://www.google.com/maps/search/?api=1&amp;query=Alimentos+del+Mundo+JB+Casar+de+C%C3%A1ceres&amp;query_place_id=ChIJd5Hh1McJFg0RUTg8UK7s2wE" target="_blank" rel="noopener">Cómo llegar</a></div>
+<div><h3>Teléfono</h3><p>927 61 13 28</p><a class="go" href="tel:+34927611328">Llamar</a></div>
+<div><h3>Horario</h3><dl><dt>Lunes a viernes</dt><dd>10:00 a 14:30<br>17:30 a 21:30</dd><dt>Sábado</dt><dd>10:00 a 14:30<br>17:30 a 21:00</dd><dt>Domingo</dt><dd>10:00 a 14:30</dd></dl></div>
+</div></section>
+<section class="fin"><h2>El mundo cabe en una tienda</h2><div><a href="#catalogo">Buscar por país</a><a href="#contacto">Dirección y horario</a></div></section>
+<footer><svg viewBox="0 0 240 160" aria-hidden="true"><use href="#em"/></svg><p>Multitienda Bazar, Alimentos del Mundo JB</p><p>Prohibida la venta de alcohol a menores de 18 años. Hojas de reclamaciones a disposición del consumidor.</p><p>Las fotos son orientativas y no corresponden a una marca concreta. Proceden de Wikimedia Commons (CC0 y dominio público).</p></footer>
+<script>{
+const $=i=>document.getElementById(i);
+// Una línea por producto: nombre | país (opcional).
+const P={C:'Colombia',V:'Venezuela',P:'Perú',Y:'Paraguay',B:'Brasil',A:'Argentina',X:'Centroamérica'};
+const D=[
+['harinas','Harinas y masas',`Harina P.A.N. blanca para arepas, 1 kg|V
+Harina P.A.N. amarilla para arepas, 1 kg|V
+Mezcla P.A.N. para arepas de choclo|V
+Masarepa blanca Goya, 1 kg
+Masarepa amarilla Goya, 1 kg
+Mezcla para buñuelo El Dorado|C
+Mezcla para pandebono El Dorado, 1 kg|C
+Fécula de mandioca CPA, 1 kg|Y
+Almidón de mandioca Codipsa, 1 kg|Y
+Harina de maíz Intertropico, 1 kg|Y
+Harina de maíz Selecta, 500 g|Y
+Sémola de maíz Arpis Malai Extra
+Gari blanco, 1 kg
+Farinha de mandioca Yoki|B
+Farinha de mandioca tostada Yoki|B
+Kimilho Flocão Yoki|B
+Harina morada Nativo, 400 g|P
+Harina de trigo Alteza, 1 kg
+Harina de trigo Vivó, 500 g
+Maicena Maizena
+Pan rallado casero
+Pan rallado La Panadera`],
+['granos','Legumbres, arroz y granos',`Frijol rojo de seda Goya, 500 g|X
+Frijol rojo de seda|X
+Frijoles rojos volteados La Chula|X
+Frijoles Campo Fresco|X
+Frijol negro El Dorado
+Frijol negro El Plebeyo, 500 g
+Arveja partida El Plebeyo, 500 g
+Poroto colorado Selecta, 500 g|Y
+Alubia pinta Luengo
+Alubia blanca Valle
+Alubias Polifer
+Lentejas Valle
+Lentejas Alteza
+Garbanzos La Salmantina
+Selección de legumbres Intertropico
+Maíz trillado amarillo El Dorado, 1 kg|C
+Maíz trillado blanco El Dorado, 1 kg|C
+Mazamorra amarilla América|C
+Arroz largo Vivó, 1 kg
+Papa seca, 500 g|P
+Cebada tostada La Latina
+Linaza entera La Latina
+Chía
+Avena en hojuelas Quaker
+7 Semillas La Nuestra|P
+Garbanzos cocidos Vivó
+Judión cocido Alteza
+Lentejas cocidas
+Macedonia de verduras Cidacos`],
+['cafe','Café, mate e infusiones',`Café Águila Roja|C
+Café Silveira torrefacto
+Café molido Colombia Alteza
+Café descafeinado Cubano
+Café soluble La Estrella
+Café soluble Vivó
+Nescafé Classic
+Eko Natural
+Yerba mate Pajarito, 500 g|Y
+Yerba mate Selecta|Y
+Yerba mate Campesino|Y
+Yerba mate Playadito|A
+Boldo en hoja Intertropico
+Flor de Jamaica
+Té negro, té chai, manzanilla y jengibre
+Nestea en polvo
+ColaCao Turbo
+Nesquik
+Cacao a la taza
+Chocolate a la taza Ram
+Filtros de café`],
+['salsas','Salsas y condimentos',`Ají amarillo Los Andes Goya|P
+Ají panca Los Andes Goya|P
+Pastas de ají La Latina|P
+Pasta de maní La Latina
+Mayonesa AlaCena|P
+Achiote en grano, 500 g
+Pasta de achiote
+Triguisar|C
+Clavo de olor La Latina
+Pimienta de olor La Latina
+Anís estrellado Intertropico
+Adobo Goya
+Mojo y salsas picantes Goya
+Ajinomoto
+Aceite de sésamo
+Esencia de vainilla
+Orégano y laurel Vivó Chef
+Especias molidas Vivó
+Kétchup y mostaza Orlando
+Kétchup
+Mayonesa Vivó
+Salsa Ligeresa
+Salsa gaucha Ybarra
+Limón exprimido`],
+['dulce','Panela, postres y untables',`Panela|C
+Tu Arequipe|C
+Mermelada de guayaba Goya
+Tamarindo sin semilla
+Dulce de tamarindo Sweet Tamarind
+Natilla Maizena arequipe y tradicional|C
+Natilla América con arequipe y con panela|C
+Natilla con coco El Dorado|C
+Leche evaporada Asturiana
+Leche condensada La Lechera
+Leche en polvo
+Flan Royal
+Gelatina neutra Royal
+Cuajada Calnort
+Levadura Dr. Oetker Baking Powder
+Nocilla
+Sirope de chocolate
+Miel de flores
+Azúcar blanco y moreno`],
+['despensa','Despensa y conservas',`Pasta Gallo: hélices y espaguetis
+Hélices con vegetales Alteza
+Tortillas integrales Mexifoods
+Fideos Yatekomo: oriental, curry y verduras
+Puré de patatas Mousline
+Tomate frito Apis
+Tomate frito Orlando, pack de 3
+Tomate triturado Vivó
+Guisantes Alteza
+Maíz dulce El Plebeyo
+Aceitunas sin hueso
+Pepinillos en vinagre
+Atún claro Calvo
+Sardinillas Calvo
+Mejillones en escabeche Dani
+Sardinas en lata
+Carne mechada Diablitos
+Diablitos Underwood|V
+Tomatillos enteros Goya
+Jalapeños La Costeña
+Leche de coco Aroy-D
+Aceite de girasol Cexasol
+Aceite de oliva
+Caldo de pollo
+Caldo de verduras
+Caldo para paella Gallina Blanca
+Leche La Casareña, semi y desnatada
+Leche entera Pascual, 1 l
+Bebidas de soja y avena
+Sal
+Bicarbonato sódico`],
+['fresco','Fresco y congelado',`Plátano verde y maduro
+Aguacate
+Papaya
+Lima
+Maracuyá
+Mazorcas de maíz
+Huevos, media docena y docena
+Arepas|C
+Arepa con queso D'Carnilsa|C
+Quesos frescos
+Chorizo Nobleza El Pozo
+Bacon Oscar Mayer
+Embutidos y salchichas
+Pizza de jamón y queso
+Pulpas de fruta: maracuyá, guanábana y mango
+Yuca, choclo y rocoto congelados
+Guayaba congelada
+Helados`],
+['bebidas','Bebidas',`Inca Kola, botella y 2,25 l|P
+Postobón manzana y uva|C
+Colombiana|C
+Pony Malta|C
+Jugos Hit|C
+Avena Alpina|C
+Frescolita|V
+Maltín|V
+Malta India
+Guaraná Antarctica|B
+Tropical|X
+Horchata, tamarindo, Jamaica y maracuyá De Mi País|X
+Agua de coco Goya
+Aloe vera Amazonia y Goya
+Coca-Cola, Fanta y Aquarius
+Pepsi, 7up y Kas
+Lipton, Fuze Tea y Nestea
+Monster, Rockstar y Red Bull
+Powerade
+Bifrutas y Sunny
+Batidos Okey y Pascual
+Café frío Guay
+Agua Los Riscos, Solán de Cabras y Santolín
+La Casera limón, pack ahorro`],
+['alcohol','Cerveza, vino y licor (+18)',`Cerveza Cusqueña trigo, dorada y negra|P
+Cerveza Pilsen Callao|P
+Cerveza Mahou
+Cerveza Amstel
+Cerveza Estrella Galicia
+Vino Gran Duque tinto y blanco, 1 l
+Aguardiente Antioqueño|C`],
+['snacks','Snacks y frutos secos',`Zambos: yuquitas, picositas y originales|X
+Platanitos El Dorado
+Platanitos Amazonia
+Tortolines
+Yuca y tostones Goya
+Tor-Tees|P
+Rizadas Yupi|C
+Grefusa: Sticks, Gublins, Jetas y Baconeras
+Pipas Grefusa
+Lay's al punto de sal
+Doritos Sweet Chilli
+Cheetos
+Ruffles
+Patatas Santa Ana y Maribel
+Careta de cerdo y torreznos
+Risketos, Aspitos y Shikishin
+Cacahuete Pizca de Sal Manzanares
+Almendra frita Manzanares
+Anacardo frito Manzanares
+Pistacho tostado Manzanares
+Cóctel Supreme Manzanares
+Cóctel Especial Manzanares
+Pipa de girasol Manzanares
+Calabaza tostada Manzanares`],
+['galletas','Pan, bollería y galletas',`Saltín Noel queso y mantequilla|C
+Saltín Noel tradicional|C
+Ducales Noel|C
+Galletas Festival|C
+Galletas Field|P
+Semitas y pan dulce|X
+Pan tostado
+Pan de molde Bimbo y Alteza
+Magdalenas redondas y de aceite de oliva
+Magdalenas Zero Codan
+Ensaimadas
+Hojaldres y bizcocho con nueces
+Mantecados y perrunillas Teodoro Pérez
+Roscas fritas
+Oreo, Chips Ahoy y Príncipe
+Filipinos
+Galletas Animalix Alteza
+Cereales Chocapic
+Cereales Nesquik
+Barritas de muesli plátano y choco-leche`],
+['chuches','Dulces y chocolate',`Pirulin|V
+Cocosette|V
+Bon o Bon blanco, original y dulce de leche|A
+Alfajores Furia|A
+Alfajores de dulce de leche Mardel|A
+Bon Bon Bum|C
+Supercoco|C
+Piruletas Kojak y Fiesta
+Haribo, bolsas surtidas
+Gominolas a granel, unidad
+Regaliz Jellings
+Mega Torcidas Fiesta
+Big Maroma
+Candy Maíz Diana|X
+Kinder Bueno
+Mikado & Go
+Brownies Dulca
+Lacasitos
+Conguitos
+Huesitos y Snickers
+Caramelos Halls
+Chicles Alteza, bote
+Chicles Orbit, 2 paquetes
+Chicles Clix One y Bubbaloo
+Fresquito y Juicy Drop
+Bombones Caja Roja y Alteza`],
+['hogar','Hogar, limpieza e higiene',`Papel de cocina Renova
+Papel higiénico, pack de 12
+Servilletas
+Platos, vasos y cubiertos desechables
+Papel de aluminio y film
+Bolsas de basura
+Detergente Esil y Flota
+Suavizante San
+Lavavajillas Flota
+Lavavajillas Esil
+Fregasuelos Kiriko
+Limpiador WC
+Estropajos Scotch-Brite y Spontex
+Insecticida Bloom Max
+Ambientadores
+Betún y cepillo para zapatos
+Gel de baño Sadermo avena
+Jabón de manos Iber
+Enjuague bucal Sanko
+Dentífrico Colgate y Profidén
+Cepillos de dientes
+Desodorante Babaria
+Toallitas húmedas
+Salvaslip Evax
+Compresas Neral
+Compresas Secretísima noche
+Tampones Secretísima, 20 uds.
+Velones
+Comida para gatos
+Carbón vegetal, 3 kg`]].map(([i,t,s])=>[i,t,s.split('\n').map(l=>l.split('|'))]);
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f.]/g,'');
+// Foto de cada pasillo (fotos/<id>.jpg) y su descripción.
+const F={harinas:'Mazorcas de maíz secas',granos:'Mezcla de frijoles, garbanzos y lentejas',cafe:'Granos de café tostado',salsas:'Sacos de especias en un mercado',dulce:'Tabletas de panela',despensa:'Pasta de colores',fresco:'Racimos de plátano',bebidas:'Refresco con hielo y limón',alcohol:'Vaso de cerveza',snacks:'Bol de patatas y aperitivos',galletas:'Plato de magdalenas',chuches:'Gominolas de colores'};
+let k='';
+$('nv').innerHTML=D.map(([i,t])=>`<a href="#${i}">${t.replace(' (+18)','')}</a>`).join('')+'<a href="#contacto">Contacto</a>';
+$('ch').innerHTML=['',...Object.keys(P)].map(c=>`<button data-c="${c}" aria-pressed="${!c}">${P[c]||'Todos'}</button>`).join('');
+// Busca en nombre y país (palabras cortas, solo al inicio de palabra); si no hay nada, prueba con el pasillo.
+const hit=(x,y)=>{y=y.length>4?y.replace(/s$/,''):y;return y.length>4?x.includes(y):(' '+x).includes(' '+y)};
+const draw=()=>{const w=norm($('q').value).split(/\s+/).filter(Boolean);let c=0;
+const txt=(n,p)=>norm(n+' '+(P[p]||'')),any=D.some(([,,L])=>L.some(([n,p])=>(!k||p===k)&&w.every(y=>hit(txt(n,p),y))));
+$('m').innerHTML=D.map(([i,t,L])=>{const r=L.filter(([n,p])=>{const x=txt(n,p)+(any?'':' '+norm(t));return(!k||p===k)&&w.every(y=>hit(x,y))});c+=r.length;
+return r.length?`<section id="${i}">${F[i]?`<div class="ft"><img loading="lazy" src="fotos/${i}.jpg" alt="${F[i]}"><h2>${t}</h2></div>`:`<h2>${t}</h2>`}<ul>${r.map(([n,p])=>`<li><span><b>${n.replace(/(\d) (kg|g|l|uds)/g,"$1\u00a0$2")}</b>${p?`<small>${P[p]}</small>`:''}</span></li>`).join('')}</ul></section>`:''}).join('');
+$('n').textContent=c?`${c} ${c===1?'producto':'productos'}. Las existencias pueden cambiar.`:'No aparece en el catálogo. Pregunta en la tienda: puede que lo tengamos.'};
+$('q').addEventListener('input',()=>{draw();if($('bar').getBoundingClientRect().top<=0)$('catalogo').scrollIntoView({behavior:'instant'})});
+$('nv').addEventListener('click',()=>{if($('q').value||k){$('q').value='';k='';for(const x of $('ch').children)x.setAttribute('aria-pressed',!x.dataset.c);draw()}});
+$('ch').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;k=b.dataset.c;for(const x of $('ch').children)x.setAttribute('aria-pressed',x===b);draw()});
+draw();
+// Botones de destacados: buscan un producto o van a un pasillo.
+const todo=()=>{$('q').value='';k='';for(const x of $('ch').children)x.setAttribute('aria-pressed',!x.dataset.c);draw()};
+for(const b of document.querySelectorAll('[data-q],[data-i],a[href="#harinas"],a[href="#chuches"]'))b.addEventListener('click',()=>{todo();if(b.dataset.q){$('q').value=b.dataset.q;draw();$('catalogo').scrollIntoView()}else if(b.dataset.i)$(b.dataset.i).scrollIntoView()});
+const C=$('car'),mv=d=>{const w=C.clientWidth,n=C.children.length,i=(Math.round(C.scrollLeft/w)+d+n)%n;C.scrollTo({left:i*w,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+$('pv').addEventListener('click',()=>mv(-1));$('nx').addEventListener('click',()=>mv(1));
+C.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();mv(e.key==='ArrowRight'?1:-1)}});
+}</script></body></html>
